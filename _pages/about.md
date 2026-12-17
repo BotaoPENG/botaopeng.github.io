@@ -1,12 +1,22 @@
 ---
-name: Botao Peng
+layout: home
+permalink: /
+profile_name: Botao Peng
 position: Associate Professor
 institution: Institute of Computing Technology, Chinese Academy of Sciences
 location: Beijing, China
 photo: /images/pengbotaophoto.png
 email: https://www.ict.ac.cn/sourcedb/cn/jssrck/202504/t20250418_7603883.html
 scholar: https://scholar.google.com/citations?user=lpcscxMAAAAJ
-updated: 2026-11-18
+follow_label: Follow
+email_label: Email
+scholar_label: Google Scholar
+nav_labels:
+  projects: Projects
+footer: >-
+  Powered by [Jekyll](http://jekyllrb.com) & [AcademicPages](https://github.com/academicpages/academicpages.github.io), a fork of [Minimal Mistakes](https://mademistakes.com/work/minimal-mistakes-jekyll-theme/).
+updated_label: Site last updated
+updated: "2026-11-18"
 ---
 
 I am an Associate Professor at the Institute of Computing Technology, Chinese Academy of Sciences. My research interests include the design and optimization of systems for high-dimensional data and time series management and analysis, as well as the development of cross-domain data exchange systems. I completed my Ph.D. at the University of Paris under the supervision of Prof. Themis Palpanas.

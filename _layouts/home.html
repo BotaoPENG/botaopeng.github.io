@@ -1,0 +1,86 @@
+{% assign sections = content | split: '<h1 id="' %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.profile_name | escape }}</title>
+  <meta property="og:locale" content="en-US">
+  <meta property="og:site_name" content="{{ page.profile_name | escape }}">
+  <meta property="og:title" content="{{ page.profile_name | escape }}">
+  <meta property="og:url" content="{{ "/" | absolute_url }}">
+  <link rel="canonical" href="{{ "/" | absolute_url }}">
+  <link rel="alternate" type="application/atom+xml" title="{{ page.profile_name | escape }} Feed" href="/feed.xml">
+  <link rel="icon" href="/images/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/home.css">
+  <script src="/assets/js/home.js?v=2" defer></script>
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Person","name":{{ page.profile_name | jsonify }},"url":"{{ "/" | absolute_url }}"}
+  </script>
+</head>
+<body class="home-page">
+  <div class="masthead">
+    <div class="masthead__inner-wrap">
+      <nav id="site-nav" class="greedy-nav" aria-label="Main navigation">
+        <button type="button" class="hidden" aria-label="More navigation links" aria-expanded="false" aria-controls="more-navigation">
+          <span class="navicon" aria-hidden="true"></span>
+        </button>
+        <ul class="visible-links">
+          <li class="masthead__menu-item masthead__menu-item--lg"><a href="/">{{ page.profile_name | escape }}</a></li>
+          {% for section in sections offset:1 %}
+            {% assign anchor = section | split: '"' | first %}
+            {% assign title = section | split: '</h1>' | first | split: '">' | last | strip_html %}
+            <li class="masthead__menu-item"><a href="#{{ anchor }}">{{ page.nav_labels[anchor] | default: title }}</a></li>
+          {% endfor %}
+        </ul>
+        <ul id="more-navigation" class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main" class="home-layout">
+    <div class="home-hero">
+      <div class="home-shell home-hero__inner">
+        <div class="sidebar">
+          <div itemscope itemtype="https://schema.org/Person">
+            <div class="author__avatar">
+              <img src="{{ page.photo | escape }}" class="author__avatar" alt="{{ page.profile_name | escape }}" width="1500" height="2100">
+            </div>
+            <div class="author__content">
+              <h3 class="author__name">{{ page.profile_name | escape }}</h3>
+              <p class="author__bio">{{ page.position | escape }}</p>
+              <p>{{ page.institution | escape }}</p>
+            </div>
+            <div class="author__urls-wrapper">
+              <button type="button" class="btn btn--inverse" aria-expanded="false" aria-controls="author-links">{{ page.follow_label | escape }}</button>
+              <ul id="author-links" class="author__urls social-icons">
+                <li class="author__desktop"><i class="fa-solid fa-location-dot icon-pad-right" aria-hidden="true"></i>{{ page.location | escape }}</li>
+                {% if page.email %}
+                  <li><a href="{% unless page.email contains ":" %}mailto:{% endunless %}{{ page.email | escape }}"><i class="fas fa-fw fa-link icon-pad-right" aria-hidden="true"></i>{{ page.email_label | escape }}</a></li>
+                {% endif %}
+                {% if page.scholar %}
+                  <li><a href="{{ page.scholar | escape }}"><i class="ai ai-google-scholar icon-pad-right" aria-hidden="true"></i>{{ page.scholar_label | escape }}</a></li>
+                {% endif %}
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="home-hero__intro">{{ sections.first }}</div>
+      </div>
+    </div>
+
+    <article class="home-shell home-reading page__content">
+      {{ content | remove_first: sections.first }}
+    </article>
+  </main>
+
+  <div class="page__footer">
+    <footer>
+      <div class="page__footer-copyright">
+        &copy; <span id="copyright">{{ page.updated | date: "%Y" }} {{ page.profile_name | escape }}</span>, {{ page.footer | markdownify | remove: '<p>' | remove: '</p>' }}<br>
+        {{ page.updated_label | escape }} {{ page.updated | escape }}
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

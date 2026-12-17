@@ -1,32 +1,16 @@
-# Botao Peng's homepage
+# 修改个人主页
 
-The site is served directly from the repository root by GitHub Pages. It uses
-HTML, CSS, and browser JavaScript.
+只需编辑 [`_pages/about.md`](_pages/about.md)。在 GitHub 点击铅笔，编辑后提交到 `master`。GitHub Pages 会自动把它生成为网站首页。访客打开根网址就能看到完整内容。
 
-## 修改主页
+- 保留开头的 `layout: home` 和 `permalink: /`。两行 `---` 之间可修改姓名、照片、职称、机构、联系方式、按钮文字和页脚。请保留缩进，含英文冒号加空格的值用双引号括起来。
+- `email` 可填网址或邮箱地址。修改 `updated` 可更新页脚日期。
+- 第二条分隔线到第一个一级标题之间是个人简介，空一行可另起一段。
+- 在对应年份或分类下加一行 `- One paper accepted by ...`。论文中用 `**Botao Peng**` 加粗姓名，用 `[PDF](/files/paper.pdf)` 添加链接。
+- 一级标题会按顺序生成导航。改标题时保留 `{#news}` 等标记，已有链接就能继续用。要加栏目，可另起一段写 `# Teaching {#teaching}`。要缩短导航文字，可在 `nav_labels` 下仿照 `projects: Projects` 添加一行。
 
-只需编辑 [`_pages/about.md`](_pages/about.md)。在 GitHub 打开该文件，点击铅笔图标，修改后提交到发布分支。等 GitHub Pages 发布完成后刷新主页即可。
+## 本地预览
 
-- 两行 `---` 之间是个人资料。保留英文键名和冒号，每项占一行。修改 `updated` 可更新页脚日期。当前 `email` 指向研究所主页，也可以直接填邮箱地址。
-- 第二行分隔线之后、`# News` 之前是个人简介。空一行可以另起一段。
-- 添加新闻或论文时，在相应的 `##` 小标题下加一行，以 `- ` 开头。页面按文件顺序展示。用 `**Botao Peng**` 加粗姓名，用 `[PDF](/files/paper.pdf)` 添加链接。
-- 一级标题会自动加入导航。修改标题文字时保留末尾的 `{#news}` 等标记，已有链接就能继续使用。新增栏目时使用唯一标记，例如 `# Teaching {#teaching}`。
-
-## Technical notes
-
-The browser renders the Markdown with a local copy of markdown-it. Keep
-`.nojekyll` so Pages serves the `_pages` directory. Without JavaScript,
-the homepage links to the Markdown source. Use HTTP for local previews.
-
-- Edit the homepage styles in `assets/css/home.css`.
-- The responsive navigation and Follow menu are in `assets/js/home.js`.
-
-To preview the site locally, run the following command from the repository
-root and open [localhost:8000](http://localhost:8000/).
-
-```sh
-python3 -m http.server 8000
-```
+安装 Jekyll 3.10 和 kramdown-parser-gfm 后，在仓库根目录运行 `jekyll serve`，打开 http://localhost:4000/ 。首页布局在 `_layouts/home.html`，样式在 `assets/css/home.css`，菜单交互在 `assets/js/home.js`。请保留 Jekyll 构建，不要添加 `.nojekyll`。
 
 Existing secondary pages are preserved as static snapshots at their previous
 URLs. They use the archived `assets/css/main.css` and `assets/js/main.min.js`

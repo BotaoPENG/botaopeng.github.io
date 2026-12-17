@@ -1,0 +1,8 @@
+include: ["_pages"]
+exclude: ["README.md", "LICENSE"]
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+  entity_output: as_char
