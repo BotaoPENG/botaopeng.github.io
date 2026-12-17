@@ -77,5 +77,5 @@ I am an Associate Professor at the Institute of Computing Technology, Chinese Ac
 - 2018, IEEE BigData 2018 Student Travel Award
 
 # Services {#services}
-- PC Member: IEEE ICDE 2026, IEEE Big Data 2023, 2024, 2025, ECML-PKDD 2022
+- PC Member: SIGMOD 2028, IEEE ICDE 2026, IEEE Big Data 2023, 2024, 2025, ECML-PKDD 2022
 - Reviewer: PVLDB 2026-2027, 2024-2025
