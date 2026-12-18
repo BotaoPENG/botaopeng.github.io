@@ -59,6 +59,7 @@ I am an Associate Professor at the Institute of Computing Technology, Chinese Ac
 - Zoi Kapoula, Akshay Chaturvedi, Erwann Pain, Aurelien Morize, Themis Palpanas, **Botao Peng**, Dominique Bremond Gignac. Efficient Rehabilitation of Vergence Accommodation in Children: A Case Study. HSOA Journal of Clinical Studies and Medical Case Reports, 6(74) 2019.
 
 ## Conferences
+- Yanlin Qi, Jingze Shi, Sijie Dong, Baotong Lu, Guang Liu, **Botao Peng**, Themis Palpanas. Not All Tokens Deserve Equal Resolution: Score-Adaptive Indexing for Sparse Attention in Long-Context LLMs. The International Conference on Learning Representations (ICLR) 2027. 
 - Hao Zheng, Xiaodong Lee, **Botao Peng**, Tianqi Hou, Themis Palpanas. DalQ: Reconciling Accuracy and Efficiency in Vector Quantization. European Conference on Machine Learning and Principles and Practice of Knowledge Discovery in Databases (ECML PKDD) 2026.
 - Yanlin Qi, Xinhang Chen, Huiqiang Jiang, Qitong Wang, **Botao Peng**, Themis Palpanas. ParisKV: Fast and Drift-Robust KV-Cache Retrieval for Long-Context LLMs. International Conference on Machine Learning(ICML) 2026.
 - Aiyao Zhang, Xiaodong Lee, Zhixian Zhuang, Jiuqi Wei, Yufan Fu, **Botao Peng**. Polaris: Cross-domain access control via verifiable identity and policy-based authorization. IEEE TrustCom 2025.
@@ -88,4 +89,4 @@ I am an Associate Professor at the Institute of Computing Technology, Chinese Ac
 
 # Services {#services}
 - PC Member: SIGMOD 2028, IEEE ICDE 2026, IEEE Big Data 2023, 2024, 2025, ECML-PKDD 2022
-- Reviewer: PVLDB 2026-2027, 2024-2025
+- Reviewer: KDD 2027, PVLDB 2026-2027, 2024-2025
